@@ -24,8 +24,8 @@ function ManagePatients() {
       setPatients(response.data.patients || []);
     } catch (err) {
       if ([401, 403].includes(err.response?.status)) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
         navigate("/login");
         return;
       }
@@ -36,10 +36,10 @@ function ManagePatients() {
   }, [navigate]);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     let user;
     try {
-      user = JSON.parse(localStorage.getItem("user") || "null");
+      user = JSON.parse(sessionStorage.getItem("user") || "null");
     } catch {
       user = null;
     }

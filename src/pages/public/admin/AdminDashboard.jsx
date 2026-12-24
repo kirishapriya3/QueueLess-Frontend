@@ -44,8 +44,8 @@ function AdminDashboard() {
         err.response?.status === 401 ||
         err.response?.status === 403
       ) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
 
         navigate("/login");
         return;
@@ -67,10 +67,10 @@ function AdminDashboard() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     let user;
     try {
-      user = JSON.parse(localStorage.getItem("user") || "null");
+      user = JSON.parse(sessionStorage.getItem("user") || "null");
     } catch {
       user = null;
     }

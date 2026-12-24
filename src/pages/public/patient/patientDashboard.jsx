@@ -18,14 +18,20 @@ import "./patientDashboard.css";
 function PatientDashboard() {
   const navigate = useNavigate();
 
-  const [user, setUser] = useState(null);
+  const [user] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  });
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    const savedUser = localStorage.getItem("user");
+    const token = sessionStorage.getItem("token");
+    const savedUser = sessionStorage.getItem("user");
 
     if (!token || !savedUser) {
       navigate("/login");
@@ -37,8 +43,8 @@ function PatientDashboard() {
     try {
       loggedInUser = JSON.parse(savedUser);
     } catch {
-      localStorage.removeItem("user");
-      localStorage.removeItem("token");
+      sessionStorage.removeItem("user");
+      sessionStorage.removeItem("token");
       navigate("/login");
       return;
     }
@@ -47,8 +53,6 @@ function PatientDashboard() {
       navigate("/login");
       return;
     }
-
-    setUser(loggedInUser);
 
     const fetchDashboard = async () => {
       try {
@@ -60,8 +64,8 @@ function PatientDashboard() {
           err.response?.status === 401 ||
           err.response?.status === 403
         ) {
-          localStorage.removeItem("token");
-          localStorage.removeItem("user");
+          sessionStorage.removeItem("token");
+          sessionStorage.removeItem("user");
           navigate("/login");
         } else {
           setError(
@@ -79,8 +83,8 @@ function PatientDashboard() {
 
   // Logout function
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
 
     navigate("/login");
   };

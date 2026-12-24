@@ -28,7 +28,7 @@ function MyAppointments() {
 
   useEffect(() => {
     const fetchAppointments = async () => {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       if (!token) {
         navigate("/login");
@@ -45,8 +45,8 @@ function MyAppointments() {
           err.response?.status === 401 ||
           err.response?.status === 403
         ) {
-          localStorage.removeItem("token");
-          localStorage.removeItem("user");
+          sessionStorage.removeItem("token");
+          sessionStorage.removeItem("user");
           navigate("/login");
           return;
         }
@@ -65,8 +65,8 @@ function MyAppointments() {
   }, [navigate]);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     navigate("/login");
   };
 

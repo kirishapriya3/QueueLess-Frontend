@@ -58,7 +58,7 @@ function BookAppointment() {
 
   setError("");
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   if (!token) {
     navigate("/login");
@@ -87,8 +87,8 @@ function BookAppointment() {
 };
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     navigate("/login");
   };
 
