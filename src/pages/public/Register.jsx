@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -15,6 +16,17 @@ import "./Auth.css";
 function Register() {
   const navigate = useNavigate();
 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    role: "patient"
+  });
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleBack = () => {
     if (window.history.state?.idx > 0) {
       navigate(-1);
@@ -23,18 +35,6 @@ function Register() {
     }
   };
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: ""
-  });
-
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  // Update input values
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -42,12 +42,9 @@ function Register() {
     });
   };
 
-  // Submit registration form
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
-    setSuccess("");
 
     if (
       !formData.name.trim() ||
@@ -77,13 +74,25 @@ function Register() {
     try {
       setLoading(true);
 
-      const response = await API.post("/auth/register", formData);
+      const response = await API.post("/auth/register", {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        password: formData.password,
+        role: formData.role
+      });
 
-      setSuccess(response.data.message);
+      const { token, user } = response.data;
 
-      setTimeout(() => {
-        navigate("/login");
-      }, 1200);
+      sessionStorage.setItem("token", token);
+      sessionStorage.setItem("user", JSON.stringify(user));
+
+      navigate(
+        user.role === "admin"
+          ? "/admin/dashboard"
+          : "/patient/dashboard",
+        { replace: true }
+      );
 
     } catch (err) {
       setError(
@@ -119,11 +128,13 @@ function Register() {
           Register to book appointments and manage hospital visits.
         </p>
 
-        {error && <div className="auth-error">{error}</div>}
-        {success && <div className="auth-success">{success}</div>}
+        {error && (
+          <div className="auth-error">{error}</div>
+        )}
 
         <form onSubmit={handleSubmit}>
 
+          {/* Full Name */}
           <div className="auth-input-group">
             <label>Full Name</label>
             <div className="auth-input-wrapper">
@@ -139,6 +150,7 @@ function Register() {
             </div>
           </div>
 
+          {/* Email */}
           <div className="auth-input-group">
             <label>Email Address</label>
             <div className="auth-input-wrapper">
@@ -154,6 +166,7 @@ function Register() {
             </div>
           </div>
 
+          {/* Phone */}
           <div className="auth-input-group">
             <label>Phone Number</label>
             <div className="auth-input-wrapper">
@@ -170,6 +183,7 @@ function Register() {
             </div>
           </div>
 
+          {/* Password */}
           <div className="auth-input-group">
             <label>Password</label>
             <div className="auth-input-wrapper">
@@ -185,6 +199,25 @@ function Register() {
             </div>
           </div>
 
+          {/* Account Type - After Password */}
+          <div className="auth-input-group">
+            <label htmlFor="register-role">
+              Register As
+            </label>
+
+            <select
+              id="register-role"
+              name="role"
+              className="auth-role-select"
+              value={formData.role}
+              onChange={handleChange}
+            >
+              <option value="patient">Patient</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          {/* Submit */}
           <button
             type="submit"
             className="auth-submit-btn"
