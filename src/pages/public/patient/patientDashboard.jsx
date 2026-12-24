@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import API from "../../../services/api";
-import "./PatientDashboard.css";
+import "./patientDashboard.css";
 
 function PatientDashboard() {
   const navigate = useNavigate();
