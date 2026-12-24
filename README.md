@@ -145,6 +145,18 @@ Open the frontend URL in your browser to access QueueLess.
 
 ## 7. Screenshots or a short demonstration.
 
+### Admin Dashboard
+![Admin Dashboard](screenshots/AdminDashboard.png)
+
+### Book Appointment
+![Book Appointment](screenshots/BookAppointment.png)
+
+### Patient Dashboard
+![Patient Dashboard](screenshots/PatientDashboard.png)
+
+### Queue Management
+![Queue Management](screenshots/QueueManagement.png)
+
 
 ## Live Demonstration Links
 
