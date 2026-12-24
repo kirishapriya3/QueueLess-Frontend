@@ -157,6 +157,8 @@ Open the frontend URL in your browser to access QueueLess.
 ### Queue Management
 ![Queue Management](screenshots/QueueManagement.png)
 
+### DEMO VIDEO LINK : Click here to watch the full demonstration video
+
 
 ## Live Demonstration Links
 
