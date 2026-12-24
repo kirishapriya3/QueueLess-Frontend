@@ -1,0 +1,348 @@
+.my-queue-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 35px 6%;
+  color: #1e293b;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.queue-header h1 {
+  font-size: 30px;
+  margin: 15px 0 8px;
+  color: #172554;
+}
+
+.queue-header p {
+  color: #64748b;
+}
+
+.queue-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.queue-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 9px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.queue-token-card {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+}
+
+.queue-token-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.queue-token-number {
+  font-size: 65px;
+  font-weight: 800;
+  margin: 20px 0 5px;
+  letter-spacing: 2px;
+}
+
+.queue-department {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.queue-date {
+  font-size: 13px;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+.queue-status {
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.queue-status.waiting {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.queue-status.serving {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.queue-status.completed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.queue-status.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.queue-status.skipped {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.queue-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.queue-stat-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.queue-stat-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.queue-stat-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.queue-stat-icon.purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.queue-stat-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.queue-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.queue-stat-card h2 {
+  margin-top: 10px;
+  font-size: 25px;
+  color: #172554;
+}
+
+.queue-progress-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.queue-section-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #2563eb;
+}
+
+.queue-section-heading h2 {
+  color: #172554;
+  font-size: 20px;
+}
+
+.queue-section-heading p {
+  color: #64748b;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.queue-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 35px 0;
+}
+
+.queue-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+  flex: 1;
+}
+
+.queue-step-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.queue-step.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.queue-step.active .queue-step-circle {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.queue-message {
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.queue-message.waiting {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.queue-message.serving {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.queue-message.completed {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.queue-message.cancelled {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.queue-message.skipped {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.queue-footer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.queue-loading {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #64748b;
+}
+
+.queue-spinner {
+  animation: queueSpin 1s linear infinite;
+}
+
+@keyframes queueSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.queue-error-card {
+  max-width: 450px;
+  margin: 100px auto;
+  padding: 35px;
+  text-align: center;
+  background: white;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+}
+
+.queue-error-card h2 {
+  margin: 15px 0;
+}
+
+.queue-error-card p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.queue-error-card a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .my-queue-page {
+    padding: 25px 5%;
+  }
+
+  .queue-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .queue-token-number {
+    font-size: 50px;
+  }
+
+  .queue-progress-steps {
+    gap: 5px;
+  }
+
+  .queue-step {
+    font-size: 11px;
+  }
+
+  .queue-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .queue-header {
+    flex-direction: column;
+  }
+
+  .queue-token-card {
+    padding: 22px;
+  }
+
+  .queue-progress-card {
+    padding: 18px;
+  }
+}
