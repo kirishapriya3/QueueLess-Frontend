@@ -157,8 +157,7 @@ Open the frontend URL in your browser to access QueueLess.
 ### Queue Management
 ![Queue Management](screenshots/QueueManagement.png)
 
-### DEMO VIDEO LINK : Watch QueueLess – Hospital Queue Management System Demo
-
+### CLICK AND WATCH 4MIN DEMO VIDEO : https://www.youtube.com/watch?v=RawvtAz3FbQ
 
 ## Live Demonstration Links
 
