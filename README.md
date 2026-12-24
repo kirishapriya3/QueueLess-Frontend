@@ -88,7 +88,7 @@ The frontend communicates with the backend through REST APIs using Axios.
 
 **Frontend**
 ```bash
-git clone https://github.com/YOUR_USERNAME/QueueLess-Frontend.git
+git clone https://github.com/kirishapriya3/QueueLess-Frontend.git
 cd QueueLess-Frontend
 npm install
 ```
@@ -101,7 +101,7 @@ VITE_API_URL=http://localhost:5000/api
 
 **Backend**
 ```bash
-git clone https://github.com/YOUR_USERNAME/QueueLess-Backend.git
+git clone https://github.com/kirishapriya3/QueueLess-Backend.git
 cd QueueLess-Backend
 npm install
 ```
@@ -149,8 +149,8 @@ Open the frontend URL in your browser to access QueueLess.
 ## Live Demonstration Links
 
 - **Live Application:** https://lustrous-cat-aed11f.netlify.app
-- **Frontend GitHub Repository:** https://github.com/YOUR_USERNAME/QueueLess-Frontend
-- **Backend GitHub Repository:** https://github.com/YOUR_USERNAME/QueueLess-Backend
+- **Frontend GitHub Repository:** https://github.com/kirishapriya3/QueueLess-Frontend.git
+- **Backend GitHub Repository:** https://github.com/kirishapriya3/QueueLess-Backend.git
 
 ## 8. AI Development Experience – Code0
 
